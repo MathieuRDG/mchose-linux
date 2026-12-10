@@ -123,6 +123,10 @@ class Window(Adw.ApplicationWindow):
                 check.set_group(self.stage_checks[0])
             check.connect("toggled", self._dpi_edited)
             spin = Gtk.SpinButton.new_with_range(mchose.DPI_MIN, 42000, 50)
+            # Let wheel events scroll the page without changing DPI values.
+            for controller in spin.observe_controllers():
+                if isinstance(controller, Gtk.EventControllerScroll):
+                    controller.set_propagation_phase(Gtk.PropagationPhase.NONE)
             spin.set_valign(Gtk.Align.CENTER)
             spin.set_width_chars(6)
             spin.connect("value-changed", self._dpi_edited)
